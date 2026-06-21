@@ -1,0 +1,295 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DANI OFICIAL | Administrador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#050E27',
+                        panelBg: '#0A1230',
+                        tarjeta: '#10193F',
+                        borde: '#1E2B66',
+                        azulNeon: '#39D8FF',
+                        azul: '#2563EB',
+                        verde: '#34D399',
+                        rojo: '#FF4444',
+                        texto: '#FFFFFF',
+                        textoSuave: '#A8B2D1'
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050E27;
+            color: #FFFFFF;
+            min-height: 100vh;
+            position: relative;
+            padding: 1rem;
+        }
+        #particles-js {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+        }
+        .panel {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #0A1230;
+            border: 1px solid #1E2B66;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .cabecera {
+            padding: 1.5rem;
+            text-align: center;
+            background: linear-gradient(90deg, #0F1A44, #142252);
+            border-bottom: 1px solid #1E2B66;
+        }
+        .cabecera h1 {
+            font-size: 1.8rem;
+            color: #39D8FF;
+            margin-bottom: 0.5rem;
+        }
+        .cabecera p { color: #A8B2D1; }
+        .cuerpo { padding: 1.5rem; }
+        .bloque {
+            background: #10193F;
+            border: 1px solid #1E2B66;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .campo {
+            width: 100%;
+            background: #0A1230;
+            border: 1px solid #1E2B66;
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #334155;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .slider:before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        input:checked + .slider { background: #34D399; }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-azul { background: #2563EB; color: white; }
+        .btn-verde { background: #34D399; color: white; }
+        .btn-rojo { background: #FF4444; color: white; }
+        .enlace-item {
+            background: #0A1230;
+            border: 1px solid #1E2B66;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .desactivado { opacity: 0.6; }
+    </style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="panel">
+    <div class="cabecera">
+        <h1>THE DANI OFICIAL</h1>
+        <p>Gestión de Enlaces</p>
+    </div>
+    <div class="cuerpo">
+        <div class="bloque">
+            <h3 class="mb-3 text-lg font-semibold">Resumen</h3>
+            <div class="flex justify-between items-center mb-3">
+                <span>Total de Enlaces: <strong id="total">0</strong></span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span>Estado de la Página:</span>
+                <div class="flex items-center gap-2">
+                    <span id="estadoTexto" class="text-rojo">Desactivado</span>
+                    <label class="switch">
+                        <input type="checkbox" id="estadoPagina">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="bloque">
+            <h3 class="mb-3 text-lg font-semibold">Agregar / Editar Enlace</h3>
+            <input type="text" id="titulo" class="campo" placeholder="Ej: Holograma">
+            <input type="text" id="imagen" class="campo" placeholder="URL de Imagen">
+            <input type="text" id="url" class="campo" placeholder="URL del Enlace">
+            <textarea id="descripcion" class="campo" rows="2" placeholder="Breve descripción..."></textarea>
+            <div class="flex justify-between items-center mb-4">
+                <span>Enlace Activo:</span>
+                <label class="switch">
+                    <input type="checkbox" id="enlaceActivo" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <button onclick="guardarEnlace()" class="btn btn-azul w-full">Guardar Enlace</button>
+        </div>
+
+        <div class="bloque">
+            <h3 class="mb-3 text-lg font-semibold">Enlaces Guardados</h3>
+            <div id="listaEnlaces">
+                <p class="text-center text-textoSuave py-4">No hay enlaces agregados todavía</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 50, density: { enable: true, value_area: 800 } },
+        color: { value: '#39D8FF' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.35, random: true },
+        size: { value: 2, random: true },
+        line_linked: { enable: true, distance: 120, color: '#39D8FF', opacity: 0.12, width: 1 },
+        move: { enable: true, speed: 1.1 }
+    }
+});
+
+// Base de datos compartida
+let datosGlobal = JSON.parse(localStorage.getItem("configGlobalTHE")) || { estadoPagina: "desactivado", enlaces: [] };
+
+const estadoPagina = document.getElementById("estadoPagina");
+const estadoTexto = document.getElementById("estadoTexto");
+
+function cargarEstado() {
+    if (datosGlobal.estadoPagina === "activo") {
+        estadoPagina.checked = true;
+        estadoTexto.textContent = "Activo";
+        estadoTexto.className = "text-verde";
+    } else {
+        estadoPagina.checked = false;
+        estadoTexto.textContent = "Desactivado";
+        estadoTexto.className = "text-rojo";
+    }
+}
+
+estadoPagina.addEventListener("change", () => {
+    datosGlobal.estadoPagina = estadoPagina.checked ? "activo" : "desactivado";
+    estadoTexto.textContent = datosGlobal.estadoPagina === "activo" ? "Activo" : "Desactivado";
+    estadoTexto.className = datosGlobal.estadoPagina === "activo" ? "text-verde" : "text-rojo";
+    guardarCambios();
+});
+
+function guardarCambios() {
+    localStorage.setItem("configGlobalTHE", JSON.stringify(datosGlobal));
+    document.getElementById("total").textContent = datosGlobal.enlaces.length;
+    mostrarEnlaces();
+}
+
+function guardarEnlace() {
+    const titulo = document.getElementById("titulo").value.trim();
+    const imagen = document.getElementById("imagen").value.trim();
+    const url = document.getElementById("url").value.trim();
+    const descripcion = document.getElementById("descripcion").value.trim();
+    const activo = document.getElementById("enlaceActivo").checked;
+
+    if (!titulo || !url) return alert("⚠️ Completa título y enlace");
+
+    datosGlobal.enlaces.push({ titulo, imagen, url, descripcion, activo });
+    limpiarCampos();
+    guardarCambios();
+    alert("✅ Guardado correctamente");
+}
+
+function limpiarCampos() {
+    document.getElementById("titulo").value = "";
+    document.getElementById("imagen").value = "";
+    document.getElementById("url").value = "";
+    document.getElementById("descripcion").value = "";
+    document.getElementById("enlaceActivo").checked = true;
+}
+
+function mostrarEnlaces() {
+    const contenedor = document.getElementById("listaEnlaces");
+    if (datosGlobal.enlaces.length === 0) {
+        contenedor.innerHTML = `<p class="text-center text-textoSuave py-4">No hay enlaces agregados todavía</p>`;
+        return;
+    }
+    contenedor.innerHTML = "";
+    datosGlobal.enlaces.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = `enlace-item ${item.activo ? "" : "desactivado"}`;
+        div.innerHTML = `
+            <div>
+                <h4 class="font-semibold">${item.titulo}</h4>
+                <p class="text-xs text-textoSuave">${item.url.slice(0, 40)}...</p>
+                <span class="text-xs ${item.activo ? "text-verde" : "text-rojo"}">${item.activo ? "✅ Activo" : "❌ Desactivado"}</span>
+            </div>
+            <div class="flex gap-2">
+                <label class="switch" style="width:40px; height:22px;">
+                    <input type="checkbox" ${item.activo ? "checked" : ""} onchange="cambiarEstado(${i}, this.checked)">
+                    <span class="slider" style="height:22px;"></span>
+                </label>
+                <button onclick="eliminar(${i})" class="btn btn-rojo text-sm p-1"><i class="fa fa-trash"></i></button>
+            </div>`;
+        contenedor.appendChild(div);
+    });
+}
+
+function cambiarEstado(indice, valor) {
+    datosGlobal.enlaces[indice].activo = valor;
+    guardarCambios();
+}
+
+function eliminar(indice) {
+    if (!confirm("¿Eliminar este enlace?")) return;
+    datosGlobal.enlaces.splice(indice, 1);
+    guardarCambios();
+}
+
+window.onload = () => { cargarEstado(); mostrarEnlaces(); };
+</script>
+</body>
+</html>
